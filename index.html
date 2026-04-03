@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neuron viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/": "https://cdn.jsdelivr.net/npm/three@0.170.0/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div
+      id="info-panel"
+      style="
+        position: fixed;
+        right: -340px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 280px;
+        background: transparent;
+        border-left: 1px solid rgba(255,255,255,0.12);
+        padding: 28px 24px;
+        z-index: 100;
+        transition: right 0.5s cubic-bezier(0.16,1,0.3,1);
+      "
+    >
+      <div
+        id="panel-close"
+        style="
+          position: absolute;
+          top: 0px;
+          right: 0px;
+          cursor: pointer;
+          color: rgba(255,255,255,0.35);
+          font-size: 11px;
+          font-family: monospace;
+          letter-spacing: 0.2em;
+        "
+      >
+        ✕
+      </div>
+      <div
+        id="panel-name"
+        style="
+          font-family: monospace;
+          font-size: 0.65rem;
+          font-weight: 400;
+          color: rgba(255,255,255,0.92);
+          letter-spacing: 0.35em;
+          text-transform: uppercase;
+          margin-bottom: 16px;
+        "
+      ></div>
+      <div
+        id="panel-desc"
+        style="
+          font-family: monospace;
+          font-size: 0.68rem;
+          color: rgba(200,200,200,0.88);
+          line-height: 1.75;
+          letter-spacing: 0.02em;
+          font-weight: 300;
+        "
+      ></div>
+    </div>
+    <div
+      id="lang-toggle"
+      style="
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 1000;
+        display: flex;
+        gap: 0;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 4px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.45);
+      "
+    >
+      <button
+        id="btn-en"
+        onclick="setLang('en')"
+        style="
+          background: rgba(255, 255, 255, 0.12);
+          color: #ffffff;
+          border: none;
+          padding: 6px 14px;
+          font-family: monospace;
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          cursor: pointer;
+        "
+      >
+        EN
+      </button>
+      <button
+        id="btn-az"
+        onclick="setLang('az')"
+        style="
+          background: transparent;
+          color: rgba(255, 255, 255, 0.4);
+          border: none;
+          border-left: 1px solid rgba(255, 255, 255, 0.18);
+          padding: 6px 14px;
+          font-family: monospace;
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          cursor: pointer;
+        "
+      >
+        AZ
+      </button>
+    </div>
+    <div
+      id="creator-credit"
+      style="
+        position: fixed;
+        right: 16px;
+        bottom: 14px;
+        z-index: 500;
+        color: #ffffff;
+        font-family: monospace;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        opacity: 1;
+        pointer-events: none;
+        user-select: none;
+      "
+    >
+      2026 © Created by Omar Garagozov
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
